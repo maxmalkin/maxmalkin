@@ -8,12 +8,12 @@ Founding Software Engineer @ WISE Connect
 <br>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=maxmalkin&show_icons=true&hide_border=true&line_height=20&theme=github_dark">
-  <img alt="GitHub stats" src="https://github-stats-extended.vercel.app/api?username=maxmalkin&show_icons=true&hide_border=true&line_height=20&bg_color=ffffff">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/maxmalkin/maxmalkin/main/profile/stats-dark.svg">
+  <img alt="GitHub stats" src="https://raw.githubusercontent.com/maxmalkin/maxmalkin/main/profile/stats-light.svg">
 </picture>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs/?username=maxmalkin&layout=compact&hide_border=true&theme=github_dark">
-  <img alt="Top languages" src="https://github-stats-extended.vercel.app/api/top-langs/?username=maxmalkin&layout=compact&hide_border=true&bg_color=ffffff">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/maxmalkin/maxmalkin/main/profile/top-langs-dark.svg">
+  <img alt="Top languages" src="https://raw.githubusercontent.com/maxmalkin/maxmalkin/main/profile/top-langs-light.svg">
 </picture>
 
 <picture>
