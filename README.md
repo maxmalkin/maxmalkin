@@ -1,6 +1,6 @@
 <div align="center">
 
-Computer Science, Computer Engineering, & Data Science @ CU Boulder
+Computer Science & Data Science @ CU Boulder
 <br>
 Founding Software Engineer @ WISE Connect
 
