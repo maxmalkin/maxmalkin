@@ -1,4 +1,5 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
+import { setTimeout } from 'node:timers/promises'
 
 const W = 840
 const C = { bg: '#0a0a0a', surface: '#141414', border: '#262626', text: '#fafafa', muted: '#a1a1aa', accent: '#3b82f6' }
@@ -37,6 +38,14 @@ async function api(url, body) {
 
 const gql = async (query, variables) => (await api('https://api.github.com/graphql', { query, variables })).data
 
+async function countCommits(q, tries = 6) {
+  const found = await api(`https://api.github.com/search/commits?q=${encodeURIComponent(q)}&per_page=1`)
+  if (!found.incomplete_results) return found.total_count
+  if (tries <= 1) throw new Error('commit search was incomplete')
+  await setTimeout(10_000)
+  return countCommits(q, tries - 1)
+}
+
 async function load() {
   const { viewer } = await gql(PROFILE)
   const pins = SHOW.map((name) => viewer.pinnedItems.nodes.find((r) => r.name === name)).filter((r) => r && !r.isPrivate)
@@ -45,8 +54,7 @@ async function load() {
   const date = new Date()
   date.setFullYear(date.getFullYear() - 1)
   const since = date.toISOString().slice(0, 10)
-  const commits = await api(`https://api.github.com/search/commits?q=${encodeURIComponent(`author:${login} author-date:>=${since}`)}&per_page=1`)
-  if (commits.incomplete_results) throw new Error('commit search was incomplete')
+  const commits = await countCommits(`author:${login} author-date:>=${since}`)
   const c = await gql(COUNTS, {
     pr: `author:${login} is:pr created:>=${since}`,
     rv: `reviewed-by:${login} -author:${login} is:pr created:>=${since}`,
@@ -56,7 +64,7 @@ async function load() {
   const stats = {
     contributions: calendar.totalContributions,
     days: calendar.weeks.flatMap((w) => w.contributionDays).filter((d) => d.contributionCount > 0).length,
-    commits: commits.total_count,
+    commits,
     prs: c.pr.issueCount,
     reviews: c.rv.issueCount,
     issues: c.is.issueCount,
